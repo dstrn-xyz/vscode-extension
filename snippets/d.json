@@ -1,0 +1,137 @@
+{
+  "$schema": "vscode://schemas/snippets",
+
+  "extends": {
+    "prefix": "extends",
+    "description": "extend a layout template",
+    "body": ["@extends('${1:layout}')"]
+  },
+
+  "section": {
+    "prefix": "section",
+    "description": "define a named section",
+    "body": [
+      "@section('${1:name}')",
+      "\t$0",
+      "@endsection"
+    ]
+  },
+
+  "endsection": {
+    "prefix": "endsection",
+    "description": "close named section",
+    "body": ["@endsection"]
+  },
+
+  "yield": {
+    "prefix": "yield",
+    "description": "output a named section",
+    "body": ["@yield('${1:name}')"]
+  },
+
+  "include": {
+    "prefix": "include",
+    "description": "include a partial template",
+    "body": ["@include('${1:partial}')"]
+  },
+
+  "if": {
+    "prefix": "if",
+    "description": "@if / @endif block",
+    "body": [
+      "@if(${1:condition})",
+      "\t$0",
+      "@endif"
+    ]
+  },
+
+  "if-else": {
+    "prefix": "ifelse",
+    "description": "@if / @else / @endif block",
+    "body": [
+      "@if(${1:condition})",
+      "\t$2",
+      "@else",
+      "\t$0",
+      "@endif"
+    ]
+  },
+
+  "elseif": {
+    "prefix": "elseif",
+    "description": "@elseif clause",
+    "body": ["@elseif(${1:condition})"]
+  },
+
+  "for": {
+    "prefix": "for",
+    "description": "@for / @endfor javascript-style loop",
+    "body": [
+      "@for(${1:let i = 0; i < ${2:length}; i++})",
+      "\t$0",
+      "@endfor"
+    ]
+  },
+
+  "foreach": {
+    "prefix": "foreach",
+    "description": "@foreach / @endforeach loop",
+    "body": [
+      "@foreach(${1:item} of ${2:items})",
+      "\t$0",
+      "@endforeach"
+    ]
+  },
+
+  "forelse": {
+    "prefix": "forelse",
+    "description": "@forelse / @empty / @endforelse loop with empty state",
+    "body": [
+      "@forelse(${1:item} of ${2:items})",
+      "\t$0",
+      "@empty",
+      "\t${3:<!-- no items -->}",
+      "@endforelse"
+    ]
+  },
+
+  "pagination": {
+    "prefix": "pagination",
+    "description": "render a pagination control",
+    "body": ["@pagination(${1:paginator})"]
+  },
+
+  "endpagination": {
+    "prefix": "endpagination",
+    "description": "close pagination block",
+    "body": ["@endpagination"]
+  },
+
+  "js-block": {
+    "prefix": "js",
+    "description": "@js ... @endjs inline javascript block",
+    "body": [
+      "@js",
+      "\t$0",
+      "@endjs"
+    ]
+  },
+
+  "interpolation": {
+    "prefix": "{{",
+    "description": "interpolation expression",
+    "body": ["{{ ${1:expression} }}"]
+  },
+
+  "t": {
+    "prefix": "@t",
+    "description": "translation helper",
+    "body": ["@t('${1:key}')"]
+  },
+
+  "json": {
+    "prefix": "@json",
+    "description": "json encode a value",
+    "body": ["@json(${1:value})"]
+  }
+}

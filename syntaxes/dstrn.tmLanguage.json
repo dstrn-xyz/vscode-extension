@@ -1,0 +1,155 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "dframework template",
+  "scopeName": "text.html.d",
+  "patterns": [
+    {
+      "include": "#js-inline"
+    },
+    {
+      "include": "#js-block"
+    },
+    {
+      "include": "#directives"
+    },
+    {
+      "include": "#interpolation"
+    },
+    {
+      "include": "text.html.basic"
+    }
+  ],
+  "repository": {
+    "directives": {
+      "patterns": [
+        {
+          "comment": "directives with parenthesised argument: @directive(...)",
+          "name": "meta.directive.call.d",
+          "begin": "(@(?:extends|section|yield|for|foreach|forelse|if|elseif|include|pagination|json|ruby|t))\\s*(?=\\()",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.control.directive.d"
+            }
+          },
+          "end": "(?<=\\))",
+          "patterns": [
+            {
+              "include": "#directive-parameters"
+            }
+          ]
+        },
+        {
+          "comment": "inline directives without parens: @if cond, @foreach item of list",
+          "name": "meta.directive.inline.d",
+          "begin": "(@(?:for|foreach|forelse|if|elseif))\\b(?!\\s*\\()",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.control.directive.d"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#interpolation"
+            },
+            {
+              "include": "source.js"
+            }
+          ]
+        },
+        {
+          "comment": "standalone closing and no arg directives",
+          "name": "keyword.control.directive.d",
+          "match": "@(?:endfor|endforeach|endforelse|endif|empty|else|endsection|endpagination|endjs)\\b"
+        }
+      ]
+    },
+    "directive-parameters": {
+      "comment": "nested parens inside directive arguments",
+      "begin": "\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.parameters.begin.d"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.parameters.end.d"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#directive-parameters"
+        },
+        {
+          "include": "#interpolation"
+        },
+        {
+          "include": "source.js"
+        }
+      ]
+    },
+    "interpolation": {
+      "comment": "{{ expression }} interpolation",
+      "name": "meta.interpolation.d",
+      "begin": "\\{\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.template.expression.begin.d"
+        }
+      },
+      "end": "\\}\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.template.expression.end.d"
+        }
+      },
+      "patterns": [
+        {
+          "include": "source.js"
+        }
+      ]
+    },
+    "js-inline": {
+      "comment": "@js(...) single expression inline js, checked before js block",
+      "name": "meta.directive.js-inline.d",
+      "begin": "(@js)\\s*(?=\\()",
+      "beginCaptures": {
+        "0": {
+          "name": "keyword.control.directive.d"
+        }
+      },
+      "end": "(?<=\\))",
+      "patterns": [
+        {
+          "include": "#directive-parameters"
+        }
+      ]
+    },
+    "js-block": {
+      "comment": "@js ... @endjs multiline js block",
+      "name": "meta.directive.js-block.d",
+      "begin": "(@js)\\b",
+      "beginCaptures": {
+        "0": {
+          "name": "keyword.control.directive.d"
+        }
+      },
+      "end": "(@endjs)\\b",
+      "endCaptures": {
+        "0": {
+          "name": "keyword.control.directive.d"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#interpolation"
+        },
+        {
+          "include": "source.js"
+        }
+      ]
+    }
+  }
+}

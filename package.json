@@ -1,0 +1,282 @@
+{
+  "name": "dframework",
+  "displayName": "dframework",
+  "description": "official language and developer tools for dframework",
+  "publisher": "dstrn",
+  "version": "0.21.0",
+  "icon": "icon.png",
+  "author": "dstrn",
+  "license": "Apache-2.0",
+  "keywords": [
+    "dframework",
+    "template",
+    "html",
+    "dstrn",
+    "routes",
+    "dspa"
+  ],
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Linters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:dstrn",
+    "workspaceContains:**/routes/web.js",
+    "workspaceContains:**/routes/*.js",
+    "workspaceContains:**/config/app.js"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "dstrn",
+        "aliases": [
+          "dframework",
+          "dstrn"
+        ],
+        "extensions": [
+          ".d"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "dstrn",
+        "scopeName": "text.html.d",
+        "path": "./syntaxes/dstrn.tmLanguage.json",
+        "embeddedLanguages": {
+          "text.html.basic": "html",
+          "source.css": "css",
+          "source.js": "javascript"
+        }
+      },
+      {
+        "scopeName": "source.js.dspa",
+        "path": "./syntaxes/dspa-script-injection.tmLanguage.json",
+        "injectTo": [
+          "text.html.d",
+          "text.html.basic"
+        ],
+        "embeddedLanguages": {
+          "source.js": "javascript"
+        }
+      }
+    ],
+    "snippets": [
+      {
+        "language": "dstrn",
+        "path": "./snippets/d.json"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "dframework-icons",
+        "label": "dframework icons",
+        "path": "./icons/theme.json"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "dframework",
+          "title": "dframework",
+          "icon": "icon.png"
+        }
+      ]
+    },
+    "views": {
+      "dframework": [
+        {
+          "id": "dframework-actions",
+          "name": "server & actions"
+        },
+        {
+          "id": "dframework-diagnostics",
+          "name": "project issues"
+        },
+        {
+          "id": "dframework-routes",
+          "name": "routes"
+        },
+        {
+          "id": "dframework-overview",
+          "name": "project overview"
+        },
+        {
+          "id": "dframework-runtime",
+          "name": "runtime, queues & schedule"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "dframework.startServer",
+        "title": "dframework: start dev server",
+        "category": "dframework",
+        "icon": "$(play)"
+      },
+      {
+        "command": "dframework.runTinker",
+        "title": "dframework: interactive repl",
+        "category": "dframework"
+      },
+      {
+        "command": "dframework.runArchitecture",
+        "title": "dframework: architecture check",
+        "category": "dframework"
+      },
+      {
+        "command": "dframework.runDoctor",
+        "title": "dframework: environment doctor",
+        "category": "dframework"
+      },
+      {
+        "command": "dframework.runLangLint",
+        "title": "dframework: check translation parity",
+        "category": "dframework"
+      },
+      {
+        "command": "dframework.generateKey",
+        "title": "dframework: generate app key",
+        "category": "dframework"
+      },
+      {
+        "command": "dframework.clearLogs",
+        "title": "dframework: clear logs",
+        "category": "dframework"
+      },
+      {
+        "command": "dframework.applyQuickFix",
+        "title": "dframework: apply quick fix",
+        "category": "dframework",
+        "icon": "$(wrench)"
+      },
+      {
+        "command": "dframework.fixAllIssues",
+        "title": "dframework: fix all automated issues",
+        "category": "dframework",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "dframework.refreshDiagnostics",
+        "title": "dframework: refresh issues",
+        "category": "dframework",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "dframework.refreshRoutes",
+        "title": "dframework: refresh routes",
+        "category": "dframework",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "dframework.refreshOverview",
+        "title": "dframework: refresh project overview",
+        "category": "dframework",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "dframework.refreshRuntime",
+        "title": "dframework: refresh runtime monitor",
+        "category": "dframework",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "dframework.startQueueWorker",
+        "title": "dframework: start queue worker",
+        "category": "dframework",
+        "icon": "$(play)"
+      },
+      {
+        "command": "dframework.searchDocs",
+        "title": "dframework: search documentation",
+        "category": "dframework"
+      },
+      {
+        "command": "dframework.openDocs",
+        "title": "dframework: open documentation",
+        "category": "dframework"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "dframework.startServer",
+          "when": "view == dframework-actions",
+          "group": "navigation"
+        },
+        {
+          "command": "dframework.fixAllIssues",
+          "when": "view == dframework-diagnostics",
+          "group": "navigation"
+        },
+        {
+          "command": "dframework.refreshDiagnostics",
+          "when": "view == dframework-diagnostics",
+          "group": "navigation"
+        },
+        {
+          "command": "dframework.refreshRoutes",
+          "when": "view == dframework-routes",
+          "group": "navigation"
+        },
+        {
+          "command": "dframework.refreshOverview",
+          "when": "view == dframework-overview",
+          "group": "navigation"
+        },
+        {
+          "command": "dframework.refreshRuntime",
+          "when": "view == dframework-runtime",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "dframework.applyQuickFix",
+          "when": "view == dframework-diagnostics && viewItem == issue-item-fixable",
+          "group": "inline"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "dframework",
+      "properties": {
+        "dframework.diagnostics.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "enable realtime anti pattern and signature diagnostics for dframework"
+        },
+        "dframework.docs.onlineUrl": {
+          "type": "string",
+          "default": "https://framework.dstrn.xyz",
+          "description": "base url for live documentation"
+        }
+      }
+    },
+    "configurationDefaults": {
+      "emmet.includeLanguages": {
+        "dstrn": "html"
+      },
+      "[dstrn]": {
+        "editor.quickSuggestions": {
+          "other": "on",
+          "comments": "off",
+          "strings": "on"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0"
+  }
+}

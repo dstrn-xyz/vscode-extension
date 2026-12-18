@@ -1,0 +1,11 @@
+{
+  "iconDefinitions": {
+    "dtemplate": {
+      "iconPath": "./icon.svg"
+    }
+  },
+
+  "fileExtensions": {
+    "d": "dtemplate"
+  }
+}

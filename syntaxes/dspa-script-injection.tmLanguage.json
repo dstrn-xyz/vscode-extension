@@ -1,0 +1,53 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "scopeName": "source.js.dspa",
+  "injectionSelector": "L:text.html.basic, L:text.html.d",
+  "patterns": [
+    {
+      "include": "#dspa-script"
+    }
+  ],
+  "repository": {
+    "dspa-script": {
+      "name": "meta.embedded.block.dspa.d",
+      "begin": "(<)(script\\b)([^>]*\\btype\\s*=\\s*['\"]text/dspa['\"][^>]*)(>)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.html" },
+        "2": { "name": "entity.name.tag.script.html" },
+        "3": {
+          "patterns": [
+            {
+              "comment": "type=\"text/dspa\" or type='text/dspa'",
+              "name": "meta.attribute.type.html",
+              "match": "(type)\\s*(=)\\s*((['\"])text/dspa\\4)",
+              "captures": {
+                "1": { "name": "entity.other.attribute-name.html" },
+                "2": { "name": "punctuation.separator.key-value.html" },
+                "3": { "name": "string.quoted.double.html" }
+              }
+            },
+            {
+              "comment": "any other attributes (e.g. defer, id, class)",
+              "include": "text.html.basic#tag-stuff"
+            }
+          ]
+        },
+        "4": { "name": "punctuation.definition.tag.end.html" }
+      },
+      "end": "(<\\/)(script)(\\s*>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.html" },
+        "2": { "name": "entity.name.tag.script.html" },
+        "3": { "name": "punctuation.definition.tag.end.html" }
+      },
+      "patterns": [
+        {
+          "include": "text.html.d#interpolation"
+        },
+        {
+          "include": "source.js"
+        }
+      ]
+    }
+  }
+}

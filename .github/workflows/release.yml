@@ -1,0 +1,80 @@
+name: release
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  repository_dispatch:
+    types: [build-extension, release, release-sync]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'version tag'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: resolve version and tag
+        id: ver
+        run: |
+          INPUT_VER="${{ github.event.inputs.version || github.event.client_payload.version }}"
+          if [ -n "$INPUT_VER" ]; then
+            CLEAN="${INPUT_VER#v}"
+          elif [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            REF_TAG="${{ github.ref_name }}"
+            CLEAN="${REF_TAG#v}"
+          else
+            CLEAN=$(node -p "require('./package.json').version")
+          fi
+          if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            PKG_VER=$(node -p "require('./package.json').version")
+            if [ "$PKG_VER" != "$CLEAN" ]; then
+              echo "package.json version $PKG_VER does not match tag v$CLEAN" >&2
+              exit 1
+            fi
+          fi
+          echo "version=${CLEAN}" >> $GITHUB_OUTPUT
+          echo "tag=v${CLEAN}" >> $GITHUB_OUTPUT
+
+      - name: sync package version
+        run: |
+          node -e '
+            const fs = require("fs");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            pkg.version = "${{ steps.ver.outputs.version }}";
+            fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
+          '
+
+      - name: build vsix extension
+        run: |
+          npx -y @vscode/vsce@3.2.1 package --allow-missing-repository --no-dependencies
+
+      - name: publish release and attach vsix
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: dframework extension ${{ steps.ver.outputs.tag }}
+          generate_release_notes: true
+          make_latest: true
+          files: |
+            *.vsix
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
